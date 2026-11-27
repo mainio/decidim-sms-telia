@@ -30,7 +30,10 @@ module Decidim
           match = request.path.match(%r{/sms/telia/deliveries/([0-9]+)})
           return unless match
 
+          # No scoping for organization
+          # rubocop:disable Decidim/OrganizationScopedFinder
           @delivery ||= Delivery.find_by(id: match[1])
+          # rubocop:enable Decidim/OrganizationScopedFinder
         end
 
         def delivery_info
